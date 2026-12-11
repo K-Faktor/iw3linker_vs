@@ -6,6 +6,7 @@ file(GLOB_RECURSE SRC src/*.cpp)
 file(GLOB_RECURSE INC src/*.hpp src/*.h)
 
 add_library(${PROJECT_NAME} SHARED ${SRC} ${INC})
+set_target_properties(${PROJECT_NAME} PROPERTIES OUTPUT_NAME lnkpatch)
 target_include_directories(${PROJECT_NAME} PRIVATE src)
 target_compile_options(${PROJECT_NAME} PRIVATE /WX /W4)
 
