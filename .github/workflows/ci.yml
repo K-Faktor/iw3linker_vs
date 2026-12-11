@@ -9,25 +9,15 @@ on:
 
 jobs:
   build:
-    name: ${{ matrix.name }}
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: windows-2019
-            name: Windows VS2019 Win32
-            generator: Visual Studio 16 2019
-          - os: windows-2022
-            name: Windows VS2022 Win32
-            generator: Visual Studio 17 2022
+    name: Windows VS2022 Win32
+    runs-on: windows-2022
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
       - name: Configure
-        run: cmake -G "${{ matrix.generator }}" -A Win32 -B "${{ github.workspace }}/build" -S "${{ github.workspace }}"
+        run: cmake -G "Visual Studio 17 2022" -A Win32 -B "${{ github.workspace }}/build" -S "${{ github.workspace }}"
 
       - name: Build (Release)
         run: cmake --build "${{ github.workspace }}/build" --config Release --parallel
@@ -35,6 +25,6 @@ jobs:
       - name: Upload DLL
         uses: actions/upload-artifact@v7
         with:
-          name: lnkpatch-${{ matrix.os }}-release
+          name: lnkpatch-win32-release
           path: ${{ github.workspace }}/build/Release/lnkpatch.dll
           if-no-files-found: error
